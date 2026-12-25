@@ -52,7 +52,7 @@
 </section>
 <section class="section" id="reflect">
   <div class="section-title"><div><div class="eyebrow">AI ENGINEERING</div><h2>ReflectAI Studio</h2><p>Try real RoBERTa emotion classification and MiniLM semantic retrieval in the hosted model demo. The original local application also includes Llama 3.2 and SQLite.</p></div><div class="resume-actions"><a class="button primary small" href="https://reflectai-6h8hfe2k9n8fgte2n2npte.streamlit.app/" target="_blank" rel="noopener">Launch live ReflectAI ↗</a><a class="button outline small" href="https://github.com/tatinenijoshika424/ReflectAI" target="_blank" rel="noopener">View GitHub project</a></div></div>
-  <div class="reflect-grid"><div class="panel reflect-panel"><div class="panel-header"><div><h3>Offline retrieval preview</h3><p>Optional simplified keyword example</p></div><span class="chip">Illustrative</span></div><label for="reflection">Try a reflection</label><textarea id="reflection" rows="4" maxlength="600">I feel nervous about interviews, but I am proud of my progress studying algorithms.</textarea><div class="reflect-actions"><button class="button primary" id="retrieve">Find related reflections</button><button class="button outline" id="sampleReflection">Try another example</button></div><div id="retrieval" class="retrieval" aria-live="polite"></div><p class="fine">This preview matches words locally against synthetic examples. It does not use your actual journal, run RoBERTa/MiniLM, or generate clinical advice.</p></div>
+  <div class="reflect-grid"><div class="panel reflect-panel"><div class="panel-header"><div><h3>Live AI demonstration</h3><p>Hosted on Streamlit Community Cloud</p></div><span class="chip teal">Live</span></div><div class="arch-list"><div><span>01</span><div><b>Choose a synthetic reflection</b><small>Try an interview, debugging, project milestone, or change scenario.</small></div></div><div><span>02</span><div><b>Analyze with RoBERTa</b><small>View multi-label emotion scores from an actual model.</small></div></div><div><span>03</span><div><b>Retrieve relevant reflections</b><small>Inspect matches ranked by MiniLM embedding similarity.</small></div></div></div><p class="fine">The public demo processes fixed fictional examples without personal journal storage or Llama generation.</p></div>
   <div class="panel architecture"><h3>Original architecture</h3><div class="arch-list"><div><span>01</span><div><b>Emotion classification</b><small>Pretrained RoBERTa · multi-label emotions</small></div></div><div><span>02</span><div><b>Semantic retrieval</b><small>MiniLM embeddings · cosine similarity</small></div></div><div><span>03</span><div><b>Grounded insights</b><small>Local LLM · retrieval-augmented generation</small></div></div><div><span>04</span><div><b>Reflection dashboard</b><small>Streamlit · SQLite persistence</small></div></div></div><p class="fine">Evaluated emotion attribution, hallucination and prompt injection scenarios. Local end-to-end benchmark: approximately 5 seconds on the development environment.</p></div></div>
 </section>
 <section class="section" id="experience"><div class="section-title"><div><div class="eyebrow">BACKGROUND</div><h2>Experience & education</h2></div></div>
@@ -74,6 +74,6 @@
 </div>
 </main>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=reflect-live"></script>
 </body>
 </html>

@@ -46,19 +46,6 @@ function counts(words){const m=new Map();for(const w of words)m.set(w,(m.get(w)|
 function runMap(){const words=tokens($("mapInput").value),n=Number($("workerCount").value),buckets=Array.from({length:n},()=>[]);words.forEach((w,i)=>buckets[Math.min(n-1,Math.floor(i*n/Math.max(1,words.length)))].push(w));const reduced=new Map();$("mapWorkers").replaceChildren();for(let i=0;i<n;i++){const local=counts(buckets[i]);for(const [key,value] of local)reduced.set(key,(reduced.get(key)||0)+value);const card=el("div","worker-result");card.append(el("b","","Worker "+(i+1)+" · "+buckets[i].length+" tokens"),el("p","",[...local].map(([k,v])=>k+":"+v).join(" · ")||"No assigned tokens"));$("mapWorkers").append(card);}
  const sorted=[...reduced].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));$("mapResults").replaceChildren();$("mapTotal").textContent="· "+words.length+" tokens";if(!sorted.length){$("mapResults").append(el("p","","Enter text to produce a result."));return;}for(const [key,value] of sorted){const row=el("div","bar-row");const word=el("span","",key);word.title=key;const track=el("div","bar-track");const fill=el("div","bar-fill");fill.style.width=(value/sorted[0][1]*100)+"%";track.append(fill);row.append(word,track,el("b","",String(value)));$("mapResults").append(row);}}
 $("runMap").addEventListener("click",runMap);$("workerCount").addEventListener("change",runMap);runMap();
-const corpus=[
- {name:"Interview preparation",text:"I feel nervous about interviews and practice algorithms to gain confidence."},
- {name:"Learning progress",text:"I am proud of my progress studying and learning distributed systems."},
- {name:"Team communication",text:"I felt frustrated during a team project and wanted to communicate more clearly."},
- {name:"Balancing workload",text:"I feel overwhelmed with deadlines and need to organize my work and rest."}
-];
-const examples=["I feel nervous about interviews, but I am proud of my progress studying algorithms.","I feel overwhelmed by deadlines and want to organize my work.","I felt frustrated during a team project and want to communicate clearly."];
-let ix=0;
-const stop=new Set("i a an the to and of in is it am my me but with about for feel felt want wanted need more through".split(" "));
-function features(t){return counts(tokens(t).filter(x=>!stop.has(x)));}
-function cosine(a,b){let dot=0,aa=0,bb=0;for(const [k,v] of a){aa+=v*v;dot+=v*(b.get(k)||0);}for(const v of b.values())bb+=v*v;return aa&&bb?dot/Math.sqrt(aa*bb):0;}
-function retrieve(){const f=features($("reflection").value);const ranked=corpus.map(c=>({...c,score:cosine(f,features(c.text))})).filter(c=>c.score>0).sort((a,b)=>b.score-a.score).slice(0,2);$("retrieval").replaceChildren();if(!ranked.length){$("retrieval").append(el("p","","No related synthetic reflection found. Try a different example."));return;}for(const c of ranked){const m=el("div","match");m.append(el("b","",c.name+" · word similarity "+c.score.toFixed(2)),el("p","",c.text));$("retrieval").append(m);}}
-$("retrieve").addEventListener("click",retrieve);$("sampleReflection").addEventListener("click",()=>{$("reflection").value=examples[++ix%examples.length];retrieve();});retrieve();
 const answers={
  help:"Available commands: about, skills, projects, raft, mapreduce, reflectai, experience, education, resume, contact, clear",
  about:"I'm Joshika Tatineni, an MS Computer Science student at the University at Buffalo on the Systems Track, graduating May 2027. I'm interested in software engineering, backend systems and distributed computing.",
