@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {Engine}=require('./fulfillment-core');
+const e=new Engine();
+let o=e.submit({node:2,cache:1},'a').order;
+assert.equal(o.status,'QUEUED');
+assert.equal(e.inventory.node.available,6);assert.equal(e.inventory.node.reserved,2);
+assert.equal(e.submit({node:2,cache:1},'a').duplicate,true);assert.equal(e.orders.length,1);assert.equal(e.inventory.node.available,6);
+e.tick();assert.equal(o.status,'PROCESSING');e.tick();assert.equal(o.status,'FULFILLED');assert.equal(e.inventory.node.shipped,2);
+let stock=JSON.stringify(e.inventory);let bad=e.submit({node:99,cache:1},'b').order;assert.equal(bad.status,'REJECTED');assert.equal(JSON.stringify(e.inventory),stock);
+e.reset();e.setOffline(true);let f=e.submit({node:2},'f').order;for(let i=0;i<8;i++)e.tick();assert.equal(f.status,'FAILED');assert.equal(e.inventory.node.available,8);
+e.reset();e.setOffline(true);let r=e.submit({node:1},'r').order;e.tick();assert.equal(r.status,'RETRYING');e.setOffline(false);e.tick();e.tick();e.tick();assert.equal(r.status,'FULFILLED');
+e.reset();let c=e.submit({node:3},'c').order;assert.equal(e.cancel(c.id),true);assert.equal(e.inventory.node.available,8);assert.equal(e.cancel(c.id),false);
+e.reset();for(let i=0;i<5;i++)e.submit({node:2},'burst'+i);assert.equal(e.stats().rejected,1);assert.equal(e.inventory.node.available,0);assert.equal(e.inventory.node.reserved,8);assert(e.stats().valid);
+e.tick();e.tick();assert.equal(e.inventory.node.shipped,8);assert(e.stats().valid);assert.equal(e.stats().completed,4);
+e.reset();let t=e.submit({node:1},'fail-mid').order;e.tick();e.setOffline(true);e.tick();assert.equal(t.status,'RETRYING');e.setOffline(false);e.tick();e.tick();e.tick();assert.equal(t.status,'FULFILLED');assert(e.stats().valid);
+console.log('PASS: checkout, atomic multi-SKU reservation, duplicate key, stock rejection, terminal failure, recovery, cancellation, burst demand, mid-flight failure and inventory conservation.');
